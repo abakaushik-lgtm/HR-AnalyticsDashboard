@@ -123,19 +123,23 @@ CUSTOM_CSS = """
         margin-top: 4px;
     }
 
-    /* Tabs Styling */
+    /* Responsive Compact Tabs Styling */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 4px;
         background: rgba(15, 23, 42, 0.4);
-        padding: 6px;
+        padding: 4px;
         border-radius: 12px;
         border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow-x: auto;
     }
     .stTabs [data-baseweb="tab"] {
-        height: 44px;
+        height: 38px;
         border-radius: 8px;
         color: #94A3B8;
         font-weight: 600;
+        font-size: 0.82rem;
+        padding: 0 10px;
+        white-space: nowrap;
     }
     .stTabs [aria-selected="true"] {
         background: #3B82F6 !important;
@@ -170,7 +174,7 @@ def load_data():
 df_raw = load_data()
 
 # --------------------------------------------------------------------
-# SIDEBAR FILTERS & REFRESH BADGE
+# SIDEBAR FILTERS (ENHANCED HR FILTERS & CLEAN LAST REFRESH)
 # --------------------------------------------------------------------
 st.sidebar.markdown("### 🏢 Enterprise HR Intelligence")
 st.sidebar.caption("📅 **Last Refresh**: August 2026")
@@ -184,29 +188,54 @@ selected_years = st.sidebar.multiselect("Joining Year", years, default=years)
 departments = sorted(df_raw["Department"].dropna().unique())
 selected_depts = st.sidebar.multiselect("Department", departments, default=departments)
 
-# Gender Filter
-genders = sorted(df_raw["Gender"].dropna().unique())
-selected_genders = st.sidebar.multiselect("Gender", genders, default=genders)
-
 # Job Role Filter
 roles = sorted(df_raw["Job_Role"].dropna().unique())
 selected_roles = st.sidebar.multiselect("Job Role", roles, default=roles)
 
+# Gender Filter
+genders = sorted(df_raw["Gender"].dropna().unique())
+selected_genders = st.sidebar.multiselect("Gender", genders, default=genders)
+
 # Location Filter
 locations = sorted(df_raw["Location"].dropna().unique())
-selected_locations = st.sidebar.multiselect("Location", locations, default=locations)
+selected_locations = st.sidebar.multiselect("📍 Location", locations, default=locations)
+
+# Office / Business Unit Filter
+offices = sorted(df_raw["Office"].dropna().unique())
+selected_offices = st.sidebar.multiselect("🏢 Business Unit / Office", offices, default=offices)
+
+# Employment Type Filter
+emp_types = sorted(df_raw["Employee_Type"].dropna().unique())
+selected_emp_types = st.sidebar.multiselect("💼 Employment Type", emp_types, default=emp_types)
+
+# Education Level Filter
+education_levels = sorted(df_raw["Education"].dropna().unique())
+selected_education = st.sidebar.multiselect("🎓 Education Level", education_levels, default=education_levels)
+
+# Age Group Filter
+age_groups = sorted(df_raw["Age_Group"].dropna().unique())
+selected_age_groups = st.sidebar.multiselect("👶 Age Group", age_groups, default=age_groups)
+
+# Performance Rating Filter
+perf_ratings = sorted(df_raw["Performance_Rating"].dropna().unique())
+selected_perf_ratings = st.sidebar.multiselect("⭐ Performance Rating", perf_ratings, default=perf_ratings)
 
 # Work Mode Filter
 modes = sorted(df_raw["Work_Mode"].dropna().unique())
-selected_modes = st.sidebar.multiselect("Work Mode", modes, default=modes)
+selected_modes = st.sidebar.multiselect("💻 Work Mode", modes, default=modes)
 
 # Apply Filter Mask
 mask = (
     df_raw["Joining_Year"].isin(selected_years) &
     df_raw["Department"].isin(selected_depts) &
-    df_raw["Gender"].isin(selected_genders) &
     df_raw["Job_Role"].isin(selected_roles) &
+    df_raw["Gender"].isin(selected_genders) &
     df_raw["Location"].isin(selected_locations) &
+    df_raw["Office"].isin(selected_offices) &
+    df_raw["Employee_Type"].isin(selected_emp_types) &
+    df_raw["Education"].isin(selected_education) &
+    df_raw["Age_Group"].isin(selected_age_groups) &
+    df_raw["Performance_Rating"].isin(selected_perf_ratings) &
     df_raw["Work_Mode"].isin(selected_modes)
 )
 df_filtered = df_raw[mask].copy()
@@ -216,27 +245,22 @@ if st.sidebar.button("🔄 Reset All Filters"):
     st.rerun()
 
 # --------------------------------------------------------------------
-# MAIN HEADER BANNER (WITH LOGO & REFRESH DATE)
+# MAIN HEADER BANNER (NO DUPLICATE REFRESH BADGE)
 # --------------------------------------------------------------------
 st.markdown("""
 <div class="header-banner">
-    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="font-size: 2.2rem;">🏢</div>
-            <div>
-                <div class="header-title">HR Analytics & Workforce Intelligence Platform</div>
-                <div class="header-subtitle">Enterprise Data-Driven Insights for Talent Retention, Performance, Diversity & Compensation</div>
-            </div>
-        </div>
-        <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #94A3B8; font-weight: 500;">
-            📅 Last Refresh: August 2026
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="font-size: 2.2rem;">🏢</div>
+        <div>
+            <div class="header-title">HR Analytics & Workforce Intelligence Platform</div>
+            <div class="header-subtitle">Enterprise Data-Driven Insights for Talent Retention, Performance, Diversity & Compensation</div>
         </div>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------------------------
-# TOP EXECUTIVE KPI CARDS (PERFECT ALIGNMENT & FORMATTING)
+# TOP EXECUTIVE KPI CARDS
 # --------------------------------------------------------------------
 kpi_dict = calculate_kpis(df_filtered)
 avg_sal_k = f"${kpi_dict['Average Salary'] / 1000:.1f}K"
@@ -557,7 +581,7 @@ with tab8:
 # --------------------------------------------------------------------
 st.markdown("---")
 st.markdown("""
-<div style="text-align: center; padding: 16px; color: #94A3B8; font-size: 0.95rem; font-weight: 500;">
-    Built using <b>Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn</b>
+<div style="text-align: center; padding: 16px 0; color: #94A3B8; font-size: 0.95rem; font-weight: 500;">
+    Built with <b>Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn</b>
 </div>
 """, unsafe_allow_html=True)
