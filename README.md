@@ -1,4 +1,4 @@
-# HR Analytics Dashboard & Workforce Intelligence Platform 💼📊
+# HR Analytics Dashboard & Workforce Intelligence Platform 🏢📊
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.28%2B-FF4B4B.svg)](https://streamlit.io/)
@@ -7,13 +7,13 @@
 [![Scikit-Learn](https://img.shields.io/badge/ML-Scikit--Learn%20%7C%20XGBoost-F7931E.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An enterprise-grade, end-to-end HR Analytics Dashboard & Workforce Intelligence Platform built using **Python, SQL, Power BI, Streamlit, and Machine Learning**.
+Enterprise HR Analytics Dashboard using Python, SQL, Power BI, Streamlit and Machine Learning for workforce intelligence, employee performance, recruitment, attrition prediction and compensation analytics.
 
 ---
 
-## 🏷️ GitHub Topics & Domain Keywords
+## 🏷️ GitHub Topics
 
-`python` | `sql` | `power-bi` | `streamlit` | `plotly` | `hr-analytics` | `machine-learning` | `data-analysis` | `business-intelligence` | `dashboard` | `employee-analytics`
+`python` | `streamlit` | `plotly` | `sql` | `power-bi` | `machine-learning` | `hr-analytics` | `employee-analytics` | `dashboard` | `business-intelligence`
 
 ---
 
@@ -45,7 +45,7 @@ The dataset contains 15,000+ realistic employee lifecycle records across 33 colu
 
 - **Total Headcount**: 15,000 Employees (Active: 10,351)
 - **Overall Attrition Rate**: 30.99% (Exits: 4,649)
-- **Average Base Salary**: $127,472
+- **Average Base Salary**: $127.5K ($127,472)
 - **Average Performance Index**: 2.72 / 5.0
 - **Annual Promotion Rate**: 8.57%
 - **Average Cost per Hire**: $4,733
@@ -192,7 +192,7 @@ python sql/sql_runner.py
 python src/ml_model.py
 
 # 4. Launch Streamlit web app
-streamlit run app.py
+streamlit run app.py --server.port 8505
 ```
 
 ---
@@ -202,3 +202,9 @@ streamlit run app.py
 1. Integrate Real-Time HR API Connectors (Workday, BambooHR).
 2. Implement Deep Learning LSTM models for multi-year headcount forecasting.
 3. Add Natural Language Processing (NLP) sentiment analysis for exit interview text.
+
+---
+
+## 📜 Footer & Tech Stack
+
+Built using **Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn**

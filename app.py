@@ -33,7 +33,7 @@ from src.eda import (
 # --------------------------------------------------------------------
 st.set_page_config(
     page_title="HR Analytics & Workforce Intelligence Platform",
-    page_icon="💼",
+    page_icon="🏢",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -55,14 +55,19 @@ CUSTOM_CSS = """
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
     
-    /* Glass Cards */
+    /* Equal Height Glass Cards */
     div.css-card, .metric-card {
         background: rgba(30, 41, 59, 0.55);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 16px;
-        padding: 20px;
+        padding: 16px;
+        height: 125px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         transition: transform 0.2s ease, border-color 0.2s ease;
     }
@@ -73,22 +78,24 @@ CUSTOM_CSS = """
     }
     
     .metric-title {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: #94A3B8;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
     }
     .metric-value {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
         font-weight: 700;
         color: #F8FAFC;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     .metric-delta {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 500;
-        margin-top: 4px;
     }
     .delta-positive { color: #10B981; }
     .delta-negative { color: #EF4444; }
@@ -98,12 +105,12 @@ CUSTOM_CSS = """
         background: linear-gradient(90deg, rgba(59,130,246,0.15) 0%, rgba(139,92,246,0.15) 100%);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 16px;
-        padding: 24px;
-        margin-bottom: 24px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
         backdrop-filter: blur(10px);
     }
     .header-title {
-        font-size: 2rem;
+        font-size: 1.8rem;
         font-weight: 800;
         background: linear-gradient(90deg, #60A5FA 0%, #A78BFA 100%);
         -webkit-background-clip: text;
@@ -112,8 +119,8 @@ CUSTOM_CSS = """
     }
     .header-subtitle {
         color: #94A3B8;
-        font-size: 1rem;
-        margin-top: 6px;
+        font-size: 0.95rem;
+        margin-top: 4px;
     }
 
     /* Tabs Styling */
@@ -163,9 +170,11 @@ def load_data():
 df_raw = load_data()
 
 # --------------------------------------------------------------------
-# SIDEBAR FILTERS
+# SIDEBAR FILTERS & REFRESH BADGE
 # --------------------------------------------------------------------
-st.sidebar.markdown("### 🎛️ Workforce Filters")
+st.sidebar.markdown("### 🏢 Enterprise HR Intelligence")
+st.sidebar.caption("📅 **Last Refresh**: August 2026")
+st.sidebar.markdown("---")
 
 # Year Filter
 years = sorted(df_raw["Joining_Year"].dropna().unique().astype(int), reverse=True)
@@ -207,27 +216,40 @@ if st.sidebar.button("🔄 Reset All Filters"):
     st.rerun()
 
 # --------------------------------------------------------------------
-# MAIN HEADER BANNER
+# MAIN HEADER BANNER (WITH LOGO & REFRESH DATE)
 # --------------------------------------------------------------------
 st.markdown("""
 <div class="header-banner">
-    <div class="header-title">HR Analytics & Workforce Intelligence Platform</div>
-    <div class="header-subtitle">Enterprise Data-Driven Insights for Talent Retention, Performance, Diversity & Compensation</div>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 2.2rem;">🏢</div>
+            <div>
+                <div class="header-title">HR Analytics & Workforce Intelligence Platform</div>
+                <div class="header-subtitle">Enterprise Data-Driven Insights for Talent Retention, Performance, Diversity & Compensation</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #94A3B8; font-weight: 500;">
+            📅 Last Refresh: August 2026
+        </div>
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------------------------
-# TOP EXECUTIVE KPI CARDS
+# TOP EXECUTIVE KPI CARDS (PERFECT ALIGNMENT & FORMATTING)
 # --------------------------------------------------------------------
 kpi_dict = calculate_kpis(df_filtered)
+avg_sal_k = f"${kpi_dict['Average Salary'] / 1000:.1f}K"
 
 col1, col2, col3, col4, col5, col6 = st.columns(6)
 
 with col1:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Total Headcount</div>
-        <div class="metric-value">{kpi_dict['Total Headcount']:,}</div>
+        <div>
+            <div class="metric-title">Total Headcount</div>
+            <div class="metric-value">{kpi_dict['Total Headcount']:,}</div>
+        </div>
         <div class="metric-delta delta-positive">Active: {kpi_dict['Active Employees']:,}</div>
     </div>
     """, unsafe_allow_html=True)
@@ -237,8 +259,10 @@ with col2:
     delta_class = "delta-negative" if att_rate > 15 else "delta-positive"
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Attrition Rate</div>
-        <div class="metric-value">{att_rate}%</div>
+        <div>
+            <div class="metric-title">Attrition Rate</div>
+            <div class="metric-value">{att_rate}%</div>
+        </div>
         <div class="metric-delta {delta_class}">Exits: {kpi_dict['Attrited Employees']:,}</div>
     </div>
     """, unsafe_allow_html=True)
@@ -246,8 +270,10 @@ with col2:
 with col3:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Avg Base Salary</div>
-        <div class="metric-value">${kpi_dict['Average Salary']:,.0f}</div>
+        <div>
+            <div class="metric-title">Avg Base Salary</div>
+            <div class="metric-value">{avg_sal_k}</div>
+        </div>
         <div class="metric-delta delta-positive">Annual Compensation</div>
     </div>
     """, unsafe_allow_html=True)
@@ -255,8 +281,10 @@ with col3:
 with col4:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Avg Performance</div>
-        <div class="metric-value">{kpi_dict['Average Performance']} / 5.0</div>
+        <div>
+            <div class="metric-title">Avg Performance</div>
+            <div class="metric-value">{kpi_dict['Average Performance']} / 5.0</div>
+        </div>
         <div class="metric-delta delta-positive">Rating Index</div>
     </div>
     """, unsafe_allow_html=True)
@@ -264,8 +292,10 @@ with col4:
 with col5:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Promotion Rate</div>
-        <div class="metric-value">{kpi_dict['Promotion Rate (%)']}%</div>
+        <div>
+            <div class="metric-title">Promotion Rate</div>
+            <div class="metric-value">{kpi_dict['Promotion Rate (%)']}%</div>
+        </div>
         <div class="metric-delta delta-positive">Career Growth</div>
     </div>
     """, unsafe_allow_html=True)
@@ -273,8 +303,10 @@ with col5:
 with col6:
     st.markdown(f"""
     <div class="metric-card">
-        <div class="metric-title">Job Satisfaction</div>
-        <div class="metric-value">{kpi_dict['Average Satisfaction']} / 5.0</div>
+        <div>
+            <div class="metric-title">Job Satisfaction</div>
+            <div class="metric-value">{kpi_dict['Average Satisfaction']} / 5.0</div>
+        </div>
         <div class="metric-delta delta-positive">Employee Sentiment</div>
     </div>
     """, unsafe_allow_html=True)
@@ -520,5 +552,12 @@ with tab8:
         st.markdown("**Dataset Column Summary**")
         st.write(df_raw.dtypes.astype(str).to_dict())
 
+# --------------------------------------------------------------------
+# FOOTER
+# --------------------------------------------------------------------
 st.markdown("---")
-st.markdown("<div style='text-align: center; color: #64748B;'>HR Analytics & Workforce Intelligence Platform | Senior Data Analytics Portfolio</div>", unsafe_allow_html=True)
+st.markdown("""
+<div style="text-align: center; padding: 16px; color: #94A3B8; font-size: 0.95rem; font-weight: 500;">
+    Built using <b>Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn</b>
+</div>
+""", unsafe_allow_html=True)
