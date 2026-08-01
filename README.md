@@ -35,7 +35,9 @@ Modern enterprise organizations face critical workforce challenges:
 
 ## 📊 Dataset Description (15,000 Records, 33 Attributes)
 
-The dataset contains 15,000+ realistic employee lifecycle records across 33 columns:
+> **Data Architecture Note**: This project utilizes a programmatically generated 15,000-record enterprise employee dataset modeled after real-world HRIS schemas (Workday, BambooHR) and standard industry benchmarks (e.g. **IBM HR Analytics Attrition Benchmark**).
+
+The dataset covers 33 metrics across the full employee lifecycle:
 
 `Employee_ID`, `Employee_Name`, `Gender`, `Age`, `Department`, `Job_Role`, `Designation`, `Education`, `Experience_Years`, `Joining_Date`, `Exit_Date`, `Employment_Status`, `Manager`, `Location`, `Office`, `Work_Mode`, `Salary`, `Bonus`, `Overtime_Hours`, `Training_Hours`, `Performance_Rating`, `Promotion_Status`, `Attrition`, `Reason_for_Leaving`, `Job_Satisfaction`, `Work_Life_Balance`, `Absenteeism_Days`, `Leaves_Taken`, `Recruitment_Source`, `Hiring_Cost`, `Hiring_Date`, `Employee_Type`, `Engagement_Score`.
 
@@ -207,4 +209,4 @@ streamlit run app.py --server.port 8505
 
 ## 📜 Footer & Tech Stack
 
-Built using **Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn**
+Built with **Python • SQL • Plotly • Streamlit • Power BI • Scikit-learn**

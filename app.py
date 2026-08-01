@@ -55,15 +55,17 @@ CUSTOM_CSS = """
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
     
-    /* Equal Height Glass Cards */
+    /* Perfect Fixed Height & Internal Spacing Glass KPI Cards */
     div.css-card, .metric-card {
         background: rgba(30, 41, 59, 0.55);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 16px;
-        padding: 16px;
-        height: 125px;
+        padding: 14px;
+        height: 120px;
+        min-height: 120px;
+        max-height: 120px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -78,24 +80,27 @@ CUSTOM_CSS = """
     }
     
     .metric-title {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: #94A3B8;
         margin-bottom: 2px;
+        line-height: 1.1;
     }
     .metric-value {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         font-weight: 700;
         color: #F8FAFC;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        line-height: 1.2;
     }
     .metric-delta {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 500;
+        line-height: 1.1;
     }
     .delta-positive { color: #10B981; }
     .delta-negative { color: #EF4444; }
@@ -105,12 +110,12 @@ CUSTOM_CSS = """
         background: linear-gradient(90deg, rgba(59,130,246,0.15) 0%, rgba(139,92,246,0.15) 100%);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 16px;
-        padding: 20px 24px;
-        margin-bottom: 20px;
+        padding: 18px 22px;
+        margin-bottom: 18px;
         backdrop-filter: blur(10px);
     }
     .header-title {
-        font-size: 1.8rem;
+        font-size: 1.75rem;
         font-weight: 800;
         background: linear-gradient(90deg, #60A5FA 0%, #A78BFA 100%);
         -webkit-background-clip: text;
@@ -119,8 +124,8 @@ CUSTOM_CSS = """
     }
     .header-subtitle {
         color: #94A3B8;
-        font-size: 0.95rem;
-        margin-top: 4px;
+        font-size: 0.9rem;
+        margin-top: 2px;
     }
 
     /* Responsive Compact Tabs Styling */
@@ -174,7 +179,7 @@ def load_data():
 df_raw = load_data()
 
 # --------------------------------------------------------------------
-# SIDEBAR FILTERS (ENHANCED HR FILTERS & CLEAN LAST REFRESH)
+# SIDEBAR FILTERS & REFRESH BADGE
 # --------------------------------------------------------------------
 st.sidebar.markdown("### 🏢 Enterprise HR Intelligence")
 st.sidebar.caption("📅 **Last Refresh**: August 2026")
@@ -245,7 +250,7 @@ if st.sidebar.button("🔄 Reset All Filters"):
     st.rerun()
 
 # --------------------------------------------------------------------
-# MAIN HEADER BANNER (NO DUPLICATE REFRESH BADGE)
+# MAIN HEADER BANNER
 # --------------------------------------------------------------------
 st.markdown("""
 <div class="header-banner">
@@ -260,7 +265,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------------------------
-# TOP EXECUTIVE KPI CARDS
+# TOP EXECUTIVE KPI CARDS (EXACT SAME HEIGHT & SPACING)
 # --------------------------------------------------------------------
 kpi_dict = calculate_kpis(df_filtered)
 avg_sal_k = f"${kpi_dict['Average Salary'] / 1000:.1f}K"
@@ -338,17 +343,17 @@ with col6:
 st.markdown("<br>", unsafe_allow_html=True)
 
 # --------------------------------------------------------------------
-# MAIN NAVIGATION TABS
+# MAIN NAVIGATION TABS (COMPACT SHORTER LABELS & ICONS)
 # --------------------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
-    "📈 Executive Overview",
+    "📈 Executive",
     "👥 Demographics",
-    "⭐ Performance & Development",
-    "🚨 Attrition & ML Risk",
-    "💰 Compensation & Overtime",
-    "🎯 Recruitment Dashboard",
-    "🔍 Employee Directory",
-    "⚙️ ETL & Data Health"
+    "⭐ Performance",
+    "🚨 Attrition & ML",
+    "💰 Compensation",
+    "🎯 Recruitment",
+    "🔍 Directory",
+    "⚙️ ETL Health"
 ])
 
 # --------------------------------------------------------------------
