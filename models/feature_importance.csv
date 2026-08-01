@@ -1,0 +1,21 @@
+Feature,Importance
+Job_Satisfaction,0.5070649093895971
+Work_Life_Balance,0.37359073818257527
+Performance_Rating,0.18520916522724917
+Overtime_Hours,0.15246331831038357
+Designation_Associate,0.14823864601266196
+Department_Product,0.13154550823364888
+Promotion_Status_Not Promoted,0.10820466013148512
+Promotion_Status_Promoted,0.1020350571008022
+Recruitment_Source_Company Career Portal,0.10106620366341586
+Education_High School,0.0848173416841445
+Recruitment_Source_Indeed,0.08301710992523531
+Experience_Years,0.08112518820625214
+Department_Operations,0.08093447250392136
+Designation_Lead,0.07891752312147299
+Department_Human Resources,0.07673680955393351
+Recruitment_Source_Referral,0.07332782123013973
+Recruitment_Source_Campus Placement,0.07291053413165473
+Absenteeism_Days,0.06859247616894118
+Recruitment_Source_Agency,0.06845893578542848
+Education_Associate Degree,0.06839256430704867
