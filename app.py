@@ -522,7 +522,7 @@ with tab6:
         st.plotly_chart(get_recruitment_source_chart(df_filtered), use_container_width=True)
     with r2:
         cost_df = df_filtered.groupby("Recruitment_Source")["Hiring_Cost"].mean().reset_index()
-        fig_cost = px.bar(cost_df, x="Recruitment_Source", y="Hiring_Cost", text="Hiring_Cost", color="Hiring_Cost", color_continuous_scale="Emerald")
+        fig_cost = px.bar(cost_df, x="Recruitment_Source", y="Hiring_Cost", text="Hiring_Cost", color="Hiring_Cost", color_continuous_scale="Greens")
         fig_cost.update_traces(texttemplate="$%{text:,.0f}", textposition="outside")
         st.plotly_chart(apply_enterprise_theme(fig_cost, "Average Cost per Hire by Recruitment Channel"), use_container_width=True)
 
