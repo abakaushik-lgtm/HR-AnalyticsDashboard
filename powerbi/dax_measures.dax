@@ -1,0 +1,115 @@
+// ====================================================================
+// DAX MEASURES LIBRARY - HR ANALYTICS & WORKFORCE INTELLIGENCE
+// ====================================================================
+
+// --- 1. CORE HEADCOUNT & ATTRITION MEASURES ---
+
+Total Employees = 
+COUNT(employees[Employee_ID])
+
+Active Employees = 
+CALCULATE(
+    COUNT(employees[Employee_ID]),
+    employees[Employment_Status] = "Active"
+)
+
+Attrited Employees = 
+CALCULATE(
+    COUNT(employees[Employee_ID]),
+    employees[Attrition] = "Yes"
+)
+
+Attrition Rate (%) = 
+DIVIDE(
+    [Attrited Employees],
+    [Total Employees],
+    0
+) * 100
+
+Retention Rate (%) = 
+100 - [Attrition Rate (%)]
+
+// --- 2. COMPENSATION MEASURES ---
+
+Average Salary = 
+AVERAGE(employees[Salary])
+
+Average Bonus = 
+AVERAGE(employees[Bonus])
+
+Total Payroll = 
+SUM(employees[Salary]) + SUM(employees[Bonus])
+
+Average Overtime Hours = 
+AVERAGE(employees[Overtime_Hours])
+
+Overtime Cost Estimate = 
+SUMX(
+    employees,
+    (employees[Salary] / 2080) * 1.5 * employees[Overtime_Hours]
+)
+
+// --- 3. PERFORMANCE & TRAINING MEASURES ---
+
+Average Performance Rating = 
+AVERAGE(employees[Performance_Rating])
+
+Average Job Satisfaction = 
+AVERAGE(employees[Job_Satisfaction])
+
+Average Work Life Balance = 
+AVERAGE(employees[Work_Life_Balance])
+
+Average Training Hours = 
+AVERAGE(employees[Training_Hours])
+
+Promoted Employees = 
+CALCULATE(
+    COUNT(employees[Employee_ID]),
+    employees[Promotion_Status] = "Promoted"
+)
+
+Promotion Rate (%) = 
+DIVIDE(
+    [Promoted Employees],
+    [Total Employees],
+    0
+) * 100
+
+// --- 4. RECRUITMENT & TENURE MEASURES ---
+
+Average Hiring Cost = 
+AVERAGE(employees[Hiring_Cost])
+
+Total Hiring Expenditure = 
+SUM(employees[Hiring_Cost])
+
+Average Experience (Years) = 
+AVERAGE(employees[Experience_Years])
+
+Average Tenure (Years) = 
+AVERAGE(employees[Tenure_Years])
+
+Average Time to Fill (Days) = 
+AVERAGE(employees[Time_to_Fill_Days])
+
+// --- 5. TIME INTELLIGENCE & DYNAMIC TITLES ---
+
+YoY Hiring Growth (%) = 
+VAR CurrentHires = [Total Employees]
+VAR PrevYearHires = 
+    CALCULATE(
+        [Total Employees],
+        SAMEPERIODLASTYEAR('Calendar'[Date])
+    )
+RETURN
+DIVIDE(CurrentHires - PrevYearHires, PrevYearHires, 0) * 100
+
+Dynamic Title Department = 
+"Workforce Intelligence Overview - " & SELECTEDVALUE(employees[Department], "All Departments")
+
+Conditional Formatting Attrition Color = 
+IF(
+    [Attrition Rate (%)] > 18, "#EF4444", // Red High Risk
+    IF([Attrition Rate (%)] > 12, "#F59E0B", "#10B981") // Amber vs Green
+)
